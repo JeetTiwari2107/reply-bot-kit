@@ -1,0 +1,105 @@
+{
+  "product": "Pebble Pantry",
+  "intent_exclusions": ["allergen free", "bulk purchase", "cash on delivery", "custom", "decaf", "express", "international", "same day", "subscription", "sunday", "wholesale"],
+  "out_of_scope_examples": [
+    "Find tomorrow's rain forecast", "Can you write a Python sorting program?",
+    "What is the score of the cricket match?", "How much is a used car?",
+    "What is the price of a train ticket?", "Where can I find laptop chargers?",
+    "Recommend a movie to watch", "How many calories should a person eat in a day?",
+    "Store cloud backups safely", "Tell me a joke about sea animals"
+  ],
+  "entries": [
+    {
+      "question": "What snacks do you sell?",
+      "intent_terms": [["snack", "menu", "catalog", "products"], ["variety", "varieties", "choices", "options", "sell", "sold", "buy", "get", "carry", "carries", "offer", "available", "kinds"]],
+      "phrases": ["what do you sell", "what snacks", "snack range", "available snacks", "what products"],
+      "examples": ["Which snacks are available to buy at your shop?", "Tell me the shop's snack varieties", "What snack choices are on the menu?"],
+      "answer": "We sell Apple Cinnamon Oat Bites and Sea Salt Millet Crisps.",
+      "brief_answer": "Try Apple Cinnamon Oat Bites or Sea Salt Millet Crisps."
+    },
+    {
+      "question": "What is in the oat bites?",
+      "intent_terms": [["oat bites", "cinnamon bites", "apple bites"], ["ingredient", "components", "made from", "made of", "contains", "contain", "contents", "made with"]],
+      "phrases": ["oat bites ingredients", "ingredients in the oat bites", "ingredients in oat bites", "what are the oat bites made of"],
+      "examples": ["Give me the ingredient list for apple cinnamon oat bites", "What goes into the apple oat bites?", "List the ingredients of your cinnamon oat bites"],
+      "answer": "The oat bites contain rolled oats, dried apple, almonds, maple syrup, cinnamon, and sea salt."
+    },
+    {
+      "question": "Which allergens are listed?",
+      "intent_terms": [["allergen", "allergy", "cross contact", "shared equipment", "same equipment"], ["lists", "listed", "labels", "snack", "contains", "which", "handles", "handled", "facility", "equipment"]],
+      "phrases": ["which allergens", "allergy information", "contains almonds", "contain nuts", "contain dairy", "listed allergens", "gluten free", "contains gluten"],
+      "examples": ["Where can I read the allergen label on these snacks?", "Are wheat and milk handled on the same equipment?", "List the allergens mentioned on the package"],
+      "answer": "The oat bites contain almonds and oats. Both snacks are made on shared equipment that also handles wheat and milk. Check the pack label for the product you have."
+    },
+    {
+      "question": "How do I store the snacks?",
+      "intent_terms": [["snack", "pouch", "bag", "packet", "pack", "bites", "crisps"], ["store", "storing", "storage", "refrigerator", "refrigerate", "keep fresh", "fresh", "reseal", "resealed", "sealed"]],
+      "phrases": ["store the snacks", "store the oat bites", "keep them fresh", "snack storage", "need refrigeration", "store the crisps"],
+      "examples": ["Do opened snack pouches need a fridge?", "Should the opened pouches go in a cupboard?", "Do you recommend a cupboard or a fridge for opened snacks?"],
+      "answer": "Keep the pouches sealed in a cool, dry cupboard. Reseal them after opening."
+    },
+    {
+      "question": "How long does delivery take?",
+      "intent_terms": [["delivery", "shipping", "transit", "dispatch", "ship", "parcel"], ["duration", "estimate", "time", "days", "take", "window", "typically", "how long"]],
+      "phrases": ["how long does shipping take", "shipping time", "delivery time", "how long to deliver", "how long is shipping", "when will you deliver"],
+      "examples": ["How many business days are parcels in transit after dispatch?", "What's the usual shipping window after dispatch?", "How soon should a parcel arrive after it ships?"],
+      "answer": "Demo delivery takes 3–5 business days after dispatch in eligible areas."
+    },
+    {
+      "question": "What is your return policy?",
+      "intent_terms": [["returns", "return", "returned", "send back", "sending back", "damaged", "incorrect item", "wrong item"], ["policy", "eligible", "can", "opened", "sealed", "days", "report", "change of mind"]],
+      "phrases": ["return policy", "refund policy", "can i return", "return a pack"],
+      "examples": ["Does your shop allow returns on unopened packs?", "What are your rules for returning opened food?", "How does a change of mind return work?"],
+      "answer": "For a damaged or incorrect item, contact support within 7 days of delivery. Opened food packs cannot be returned for a change of mind."
+    },
+    {
+      "question": "What is in the millet crisps?",
+      "intent_terms": [["millet crisps", "salt crisps"], ["ingredient", "components", "made from", "made of", "contains", "contain", "contents", "made with"]],
+      "suggest": false,
+      "phrases": ["millet crisps ingredients", "ingredients in the millet crisps", "ingredients in the crisps", "what are the crisps made of"],
+      "examples": ["Give me the ingredient list for sea salt millet crisps", "What goes into your salted millet crisps?", "List the ingredients of sea salt crisps"],
+      "answer": "The millet crisps contain millet flour, sunflower oil, and sea salt."
+    },
+    {
+      "question": "How much does a pouch cost?",
+      "intent_terms": [["pouch", "packet", "bites", "crisps", "snack", "product"], ["price", "cost", "how much", "mrp", "sell for"]],
+      "suggest": false,
+      "phrases": ["oat bites price", "millet crisps price", "price per pouch", "how much are the oat bites", "how much are the millet crisps"],
+      "examples": ["What is the snack pouch pricing?", "How much money do the two snack bags cost?", "Tell me the listed prices of the oat bites and millet crisps"],
+      "answer": "The demo oat bites cost Rs 180 per pouch. The millet crisps cost Rs 140 per pouch.",
+      "brief_answer": "Oat bites are Rs 180 and millet crisps are Rs 140 per pouch."
+    },
+    {
+      "question": "How big are the pouches?",
+      "intent_terms": [["pouch", "packet", "pack", "bites", "crisps", "snack"], ["weight", "weigh", "grams", "size", "portion", "quantity", "how big"]],
+      "suggest": false,
+      "phrases": ["pouch size", "pack size", "how big is the pack", "pack weight", "weight of the pack"],
+      "examples": ["How many grams come in each snack pouch?", "What are the net weights of these bags?", "Give me the package weights in grams"],
+      "answer": "The oat bites come in a 100 g pouch. The millet crisps come in a 75 g pouch."
+    },
+    {
+      "question": "Which payment methods do you accept?",
+      "intent_terms": [["payment", "pay", "cards", "upi"], ["methods", "accept", "accepted", "support", "how", "can", "options"]],
+      "suggest": false,
+      "phrases": ["payment methods", "do you accept upi", "can i pay by card", "payment options", "what payments"],
+      "examples": ["Which ways can I pay at checkout?", "Is UPI accepted at checkout?", "Do debit cards work for paying?"],
+      "answer": "The fictional shop accepts cards and UPI. This preview has no checkout."
+    },
+    {
+      "question": "How do I track an order?",
+      "intent_terms": [["order", "parcel", "shipment", "package"], ["track", "tracking"]],
+      "suggest": false,
+      "phrases": ["track an order", "track my order", "order tracking", "where is my order"],
+      "examples": ["Where do I find the tracking link for a parcel?", "Which email contains the tracking details?", "How can I follow my shipment using the dispatch email?"],
+      "answer": "Use the tracking link in your dispatch email. If the link is missing or the parcel is late, choose Ask staff."
+    },
+    {
+      "question": "Where can I find the best-before date?",
+      "intent_terms": [["best before", "expiry", "expiration", "expires"], ["label", "printed", "marked", "stamp", "where", "date", "seal"]],
+      "suggest": false,
+      "phrases": ["best before", "expiry date", "expiration date", "shelf life"],
+      "examples": ["Where is the date printed on the pouch seal?", "Where on the packet is the date stamp?", "How can I read the printed use-by date on the seal?"],
+      "answer": "Look for the best-before date printed on the back seal of the pouch."
+    }
+  ]
+}

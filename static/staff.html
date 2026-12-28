@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff inbox | Reply Bot</title>
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#staff">Skip to inbox</a>
+  <header><a class="brand" href="/"><span aria-hidden="true" class="brand-mark">RB</span> Reply Bot</a><nav aria-label="Support"><a href="/">Customer chat</a></nav></header>
+  <main id="staff" tabindex="-1">
+    <p class="eyebrow">Support workspace</p>
+    <h1>Staff inbox</h1>
+    <p id="status" role="status"></p>
+    <form id="login" class="panel">
+      <label for="username">Username</label>
+      <input id="username" maxlength="40" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" maxlength="128" type="password" autocomplete="current-password" required>
+      <button>Sign in</button>
+    </form>
+    <div id="inbox" class="workspace" hidden>
+      <section class="panel" aria-labelledby="inbox-heading">
+        <h2 id="inbox-heading">Open conversations</h2>
+        <div class="actions">
+          <button id="refresh" class="secondary">Refresh</button>
+          <button id="logout" class="secondary">Sign out</button>
+        </div>
+        <ul id="tickets" class="messages"></ul>
+        <div class="actions" aria-label="Inbox pages">
+          <button id="inbox-prev" class="secondary" disabled>Previous</button>
+          <button id="inbox-next" class="secondary" disabled>Next</button>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="conversation-heading">
+        <h2 id="conversation-heading">Conversation</h2>
+        <p id="assignment">Select an open conversation.</p>
+        <p id="customer-details" class="hint"></p>
+        <ul id="messages" class="messages" aria-label="Messages" role="log" aria-live="polite" aria-relevant="additions"></ul>
+        <div class="actions">
+          <button id="claim" hidden>Claim</button>
+          <button id="release" class="secondary" hidden>Release</button>
+          <button id="close" class="secondary" hidden>Close</button>
+        </div>
+        <form id="staff-reply" hidden>
+          <label for="reply">Your reply</label>
+          <textarea id="reply" maxlength="1000" required></textarea>
+          <button>Send reply</button>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

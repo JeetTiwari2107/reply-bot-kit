@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product support | Reply Bot</title>
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#customer">Skip to chat</a>
+  <header><a class="brand" href="/"><span aria-hidden="true" class="brand-mark">RB</span> Reply Bot</a></header>
+  <main id="customer" tabindex="-1">
+    <p class="eyebrow">Catalog-first customer support</p>
+    <h1><span id="product">Product</span> support</h1>
+    <p>Get quick answers about the snacks, delivery, and returns.</p>
+    <section class="panel" aria-label="Chat">
+      <form id="chat-context" class="context" aria-label="Chat details">
+        <div id="demo-profile" hidden>
+          <label for="profile">Demo customer</label>
+          <select id="profile"><option value="">Guest</option></select>
+        </div>
+        <div id="demo-topic" hidden>
+          <label for="topic">Product</label>
+          <select id="topic"><option value="">General question</option></select>
+        </div>
+      </form>
+      <p id="welcome" class="hint" aria-live="polite">How can I help you today?</p>
+      <div class="actions">
+        <p id="chat-reference" class="hint" aria-live="polite"></p>
+        <button id="copy-reference" type="button" class="secondary" hidden>Copy reference</button>
+      </div>
+      <ul id="messages" class="messages" aria-label="Messages" role="log" aria-live="polite" aria-relevant="additions"></ul>
+      <div id="order-choices" class="actions" role="group" aria-label="Choose an order" hidden></div>
+      <div id="recommendations" class="actions" aria-label="Recommended products"></div>
+      <section id="faq" aria-labelledby="faq-heading" hidden>
+        <h2 id="faq-heading">Common questions</h2>
+        <div id="suggestions" class="actions"></div>
+      </section>
+      <form id="chat-form">
+        <label for="question">Your message</label>
+        <textarea id="question" maxlength="1000" required></textarea>
+        <p class="hint">Fictional shop demo. Please leave out contact, payment, and sign-in details.</p>
+        <div class="actions">
+          <button>Send</button>
+          <button id="handoff" type="button" class="secondary" hidden>Talk to staff</button>
+          <button id="new-chat" type="button" class="secondary" hidden>New chat</button>
+        </div>
+      </form>
+      <p id="handoff-message" class="hint" hidden></p>
+      <p id="safety-notice" class="hint" role="alert"></p>
+      <p id="status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
