@@ -194,7 +194,7 @@ class NvidiaTests(unittest.TestCase):
                 with patch("builtins.print"):
                     server.main()
         self.assertEqual([call.args for call in getenv.call_args_list],
-                         [("REPLYJETTY_NVIDIA_KEY", ""), ("NVIDIA_API_KEY", "")])
+                         [("REPLY_BOT_KIT_NVIDIA_KEY", ""), ("REPLYJETTY_NVIDIA_KEY", ""), ("NVIDIA_API_KEY", "")])
         nemotron.assert_not_called()
         self.assertIsNone(factory.call_args.args[-1])
 

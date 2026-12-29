@@ -4,7 +4,7 @@
 
 **A catalog-first customer support assistant for small commerce teams.**
 
-Reply Bot is a product FAQ chatbot with a shared support inbox. It answers from a catalog you control, redirects questions it cannot answer, and hands customer issues to staff. Employees sign in separately and can claim, reply to, release, or close a conversation. The customer and inbox pages use plain HTML, CSS, and JavaScript.
+Reply Bot Kit is a product FAQ chatbot with a shared support inbox. It answers from a catalog you control, redirects questions it cannot answer, and hands customer issues to staff. Employees sign in separately and can claim, reply to, release, or close a conversation. The customer and inbox pages use plain HTML, CSS, and JavaScript.
 
 The fictional Pebble Pantry snack shop has 12 FAQs, including ingredients, allergens, storage, delivery, returns, price, and payment. Six appear as clickable suggestions.
 
@@ -70,7 +70,7 @@ Default catalog mode uses **zero model calls and zero model tokens**. Model char
 
 Run `python server.py --nvidia --nvidia-model bolt-gateway --prompt-nvidia-key --model-request-budget 1` in PowerShell to try the documented standalone Bolt gateway alias with hidden key input. The server checks one fictional FAQ in the background and uses streaming for NVIDIA responses. If NVIDIA returns a pending response, the probe can check the same request up to eight times without resubmitting it. A failed check leaves the demo running in catalog mode and reports a fixed diagnosis in the terminal and local model status. [NVIDIA Bolt API reference](https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3_5-bolt-e4b-infer)
 
-Check `/api/model-status` for the active mode and model. Once NVIDIA is verified, try “I am browsing your menu for snack choices.” The demo labels a reply **Reply Bot · NVIDIA** when NVIDIA selected its wording. Direct FAQs still use the catalog for speed. You can also start with `--nvidia` if `REPLYJETTY_NVIDIA_KEY` or `NVIDIA_API_KEY` is already set in the process environment. The default command does not consult either variable.
+Check `/api/model-status` for the active mode and model. Once NVIDIA is verified, try “I am browsing your menu for snack choices.” The demo labels a reply **Reply Bot · NVIDIA** when NVIDIA selected its wording. Direct FAQs still use the catalog for speed. You can also start with `--nvidia` if `REPLY_BOT_KIT_NVIDIA_KEY` or `NVIDIA_API_KEY` is already set in the process environment. The default command does not consult either variable.
 
 [Nemotron 3.5 Bolt](https://build.nvidia.com/nvidia/nemotron-3.5-bolt-e4b) can choose between two approved answers for eligible English paraphrases. Common English questions use the catalog directly. Customer messages, identity, order contents and ticket transcripts stay local. NVIDIA documents free hosted endpoint access for prototyping through its Developer Program. Check your account access and applicable terms before production use. [NVIDIA NIM FAQ](https://docs.api.nvidia.com/nim/docs/product)
 

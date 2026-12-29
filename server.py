@@ -582,7 +582,7 @@ def main():
         return
     flash = None
     if args.nvidia or args.gemini_flash:
-        key_name = "REPLYJETTY_NVIDIA_KEY" if args.nvidia else "REPLYJETTY_GEMINI_KEY"
+        provider = "NVIDIA" if args.nvidia else "GEMINI"
         if args.prompt_nvidia_key:
             try:
                 with warnings.catch_warnings():
@@ -593,7 +593,9 @@ def main():
             if not key:
                 parser.error("NVIDIA key input was empty.")
         else:
-            key = os.getenv(key_name, "").strip()
+            key = os.getenv(f"REPLY_BOT_KIT_{provider}_KEY", "").strip()
+            if not key:  # Existing deployments may still supply the original variable.
+                key = os.getenv(f"REPLYJETTY_{provider}_KEY", "").strip()
             if args.nvidia and not key:
                 key = os.getenv("NVIDIA_API_KEY", "").strip()
         if key and not args.prompt_nvidia_key:
