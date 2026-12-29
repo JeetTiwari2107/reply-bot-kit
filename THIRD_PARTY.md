@@ -4,4 +4,4 @@ Reply Bot uses the Python standard library. It bundles no third-party packages, 
 
 The [Apache Software Foundation](https://www.apache.org/licenses/LICENSE-2.0) publishes the license text in LICENSE. The example catalog is fictional and ships under the same license as the project.
 
-The optional hosted [NVIDIA Nemotron endpoint](https://build.nvidia.com/nvidia/nemotron-3.5-bolt-e4b) is an external service. NVIDIA provides [free prototype access](https://docs.api.nvidia.com/nim/docs/product) through its Developer Program. The repository bundles no NVIDIA model weights or runtime.
+Optional NVIDIA and Google Gemini modes send request content to external services. Their terms, privacy policies and charges apply. Use only fictional examples for evaluation and keep credentials outside this repository. The default catalog mode works without hosted inference. Neither provider's weights are bundled.

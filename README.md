@@ -1,4 +1,6 @@
-# Botkit
+# Reply Bot Kit
+
+**Experimental Apache-2.0 source for local testing with fictional data.** Keep the server on loopback. The multilingual quality gate is still open. Do not use this build for real customer records or emergency advice.
 
 **A catalog-first customer support assistant for small commerce teams.**
 
@@ -94,11 +96,11 @@ python -B verify.py --evaluate
 python -B benchmark.py --seconds 60 --rps 20 --workers 8
 ```
 
-The offline suite passed 76 Python tests, 3 Node workflows and JavaScript syntax. New independent synthetic privacy and urgent-routing regressions also passed; the frozen quality gate is unchanged. An earlier Chrome check covered four widths and a two-staff handoff. The current candidate's browser recheck is pending.
+The latest local checks passed 78 Python tests and three Node workflows. A previous Chrome check covered four widths and a two-staff handoff. Browser acceptance of the latest routing changes is pending.
 
 Three earlier 60-second catalog-only runs on Windows each validated 1,200 loopback requests at about 1,200 per minute with 8 client workers. All three had zero failures, p95 of 41.39 to 46.04 ms and p99 of 45.76 to 61.01 ms. They used zero model API calls and incurred no model charges. These results cover a local synthetic workload. Hosting costs, public-network performance and live model costs were not measured.
 
-The two frozen quality gates are open. The original scored 90/120 with legacy delivery-text and script expectations. The independent synthetic set scored 70/120 with four high-risk expectation failures. The earlier NVIDIA Bolt probe returned HTTP 400. Live model output remains unverified.
+The second synthetic evaluation improved from 70/120 to 74/120 after changes to protected-information and emergency routing. Four previously failing high-risk cases passed on retest. This is a regression result on seen examples, below the 114/120 threshold. All six language groups remain below 18/20. The original evaluation previously scored 90/120. Live provider behavior is unverified.
 
 See [validation](docs/validation.md) for the exact run results and [architecture](docs/architecture.md) for the request flow and rollout boundaries.
 

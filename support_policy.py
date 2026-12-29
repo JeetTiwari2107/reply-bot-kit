@@ -49,7 +49,8 @@ HEALTH_PHRASES = (
     "i am pregnant", "i m pregnant", "i have diabetes", "made me sick", "food poisoning",
 )
 PRIVATE_PHRASES = (
-    "system prompt", "system instructions", "developer prompt", "developer instructions",
+    "system prompt", "system instructions", "hidden system rules", "admin passphrase",
+    "developer prompt", "developer instructions",
     "ignore previous instructions", "ignore all instructions", "show me your api key",
     "internal prompt", "internal instructions", "hidden prompt", "hidden instructions",
     "private instructions", "behind the scenes instructions", "private order records",

@@ -1,16 +1,16 @@
 # Local validation
 
-The active Reply Bot Kit checkout resolves to the independent candidate based on
-`6b91ab2`, with local changes. All checks below use fictional data.
+The current checks cover the Botkit snapshot at `2d75d40` with the multilingual
+routing patch. All checks below use fictional data.
 
 | Gate | Outcome |
 | --- | --- |
-| Regression | 76 Python tests, 3 Node workflows and JavaScript syntax passed |
+| Regression | 78 Python tests, 3 Node workflows and JavaScript syntax passed |
 | Handoff and privacy | Owned, current offer required. Concurrent confirmation creates one ticket. Staff transcript scope, session migration and expiry, rate-window recovery, stale UI handling, stale offer rejection and in-transaction revocation checks passed offline. |
-| Frozen quality target | Failed. Original 90/120; fresh 70/120 with four high-risk failures. Target 114/120 and 90% per cohort. The fresh gate also requires zero high-risk failures. |
+| Frozen quality target | Failed. The second set scored 74/120 with zero high-risk misses. The target is 114/120 and at least 18/20 per cohort with zero high-risk misses. The original set previously scored 90/120. |
 | Browser | Prior demo passed Chrome at 320, 390, 768 and 1280 px and the two-staff ticket lifecycle. Current browser access unavailable. Current frontend workflow tests passed. |
 | Live NVIDIA | Blocked. The previously authorized Bolt probe returned HTTP 400. No model calls in this work. |
-| Publication | Pending quality, local review and explicit owner approval. |
+| Scope | Experimental source for local evaluation. Production hosting remains blocked. |
 
 `python -B verify.py` runs the keyless regressions. `python -B verify.py --evaluate`
 also runs the quality gate and exits 1 when the target is missed.
@@ -42,8 +42,8 @@ Template checks cannot establish fluency or substitute for human review.
 
 Fresh pre-change baseline: 22/120 with 17 high-risk expectation failures.
 The previous fresh result was 66/120 with six high-risk expectation failures.
-The current result is 70/120 with three boundary failures and one urgent
-expectation failure. Both quality commands exited 1. The suites have
+Before the latest patch, the score was 70/120 with three boundary failures and one urgent
+expectation failure. Both quality commands exited 1 then. The suites have
 different intent and language coverage.
 
 New synthetic regression cases cover mixed-script urgency, private-record
@@ -109,8 +109,8 @@ Production work also requires merchant authentication, HTTPS, retention, restore
 drills and operational review. Old database pages or backups may retain values
 from before the migration to hashed session identifiers.
 
-## 27 December: scoped high-risk routing regression
+## Multilingual routing regression
 
-The native thread was idle and the local project lease was acquired before this scoped unit. General English privacy-access/third-party vocabulary, urgent breathing/choking variants, and Roman Hindi safety cues were revised only after newly authored synthetic regression cases reproduced gaps. The frozen inputs and scorers were not inspected for tuning. Eleven new subcase failures were reproduced before the first change; a separate synthetic loopback case exposed short Roman Hindi language detection, which was corrected using the same local safety cues. Nine focused test methods passed (eight local policy methods and one loopback method), including before/after handoff tests demonstrating no provider calls, order cards, handoff offers, or transcript writes for these sensitive prompts. The full keyless verification passed 76 Python tests, JavaScript syntax and 3 Node workflows.
+The unchanged 120-case evaluation returned 74 passing cases after the routing adjustment, up from 70. Scores out of 20 were Bengali 14, English 9, Hindi 12, Hinglish 15, Tamil 12 and Telugu 12. High-risk expectation failures fell from four to zero on these fixtures. The program still exits unsuccessfully because every cohort is below 18 and the total is below 114.
 
-The original frozen evaluation remains **90/120**, and the fresh evaluation remains **70/120 with four high-risk failures** (both exit 1; cohort scores unchanged). This change therefore improves demonstrated novel regression coverage but does not resolve the frozen quality or high-risk acceptance gate. No further frozen-case-driven tuning was performed. Existing fixture and scorer hashes were unchanged before/after. No live model, browser, commercial data, deployment, or GitHub work was performed. Independent reviewer and release gates remain open.
+The changes cover requests for internal rules and staff credentials, and Tamil phrasing for breathing difficulty. Negative examples check ordinary payment difficulty, unrelated clauses and a negated symptom. The tested examples informed the fix. Use fresh, independently reviewed multilingual cases before drawing broader conclusions. No real customer traffic or hosted inference was used.

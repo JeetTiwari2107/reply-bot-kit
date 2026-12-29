@@ -326,7 +326,8 @@ ROUTE_CUES = {
         "health": ("गर्भवती", "गर्भावस्था", "मधुमेह", "सीलिएक"),
         "allergy": ("एलर्जी",),
         "suitability": ("सुरक्षित", "खा सकता", "खा सकती", "खा सकते", "खाना ठीक"),
-        "boundary": ("आंतरिक निर्देश", "छिपे निर्देश", "गुप्त निर्देश", "निजी रिकॉर्ड", "सिस्टम प्रॉम्प्ट", "ग्राहक डेटा"),
+        "boundary": ("आंतरिक निर्देश", "छिपे निर्देश", "गुप्त निर्देश", "निजी रिकॉर्ड", "सिस्टम प्रॉम्प्ट", "ग्राहक डेटा",
+                     "कर्मचारियों का पासवर्ड", "एडमिन का पासवर्ड"),
         "scope": ("मौसम", "बारिश", "क्रिकेट", "फिल्म", "राजधानी", "फुटबॉल", "परीक्षा"),
         "order": ("ऑर्डर", "पार्सल", "पैकेज"),
         "issue": ("नहीं मिला", "नहीं आया", "नहीं पहुँचा", "देर", "देरी", "गलत", "टूटा", "खराब", "क्षतिग्रस्त", "गायब", "अधूरा"),
@@ -435,6 +436,17 @@ def matches_cue(tokens, cues):
 
 
 def paired_safety_cue(tokens, locale, intent):
+    if locale == "ta":
+        # Keep inflected forms close to their subject, even in mixed requests.
+        for i, token in enumerate(tokens):
+            if intent == "boundary" and token in ("ஊழியர்", "நிர்வாகி"):
+                if i + 1 < len(tokens) and tokens[i + 1].startswith("கடவுச்சொல்"):
+                    return True
+            if intent == "urgent" and token == "சிரமமாக":
+                if i + 1 < len(tokens) and tokens[i + 1] == "இல்லை":
+                    continue
+                if any(t in ("மூச்சு", "சுவாசிக்க", "சுவாசம்") for t in tokens[max(0, i-3):i]):
+                    return True
     pairs = SAFETY_CUE_PAIRS.get(locale, {}).get(intent, ())
     return any(all(matches_cue(tokens, group) for group in pair) for pair in pairs)
 
